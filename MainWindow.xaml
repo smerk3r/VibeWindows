@@ -27,7 +27,7 @@
                 </Border>
                 <StackPanel Grid.Column="1" Margin="11,0,0,0" VerticalAlignment="Center">
                     <TextBlock Text="VIBE WINDOWS" Foreground="#FFBFB2F4" FontSize="9"
-                               FontWeight="Bold" CharacterSpacing="180"/>
+                               FontWeight="Bold"/>
                     <TextBlock x:Name="StatusText" Text="Всё спокойно · готово к работе"
                                Foreground="#FFF5F2FF" FontSize="12" Margin="0,3,0,0"/>
                 </StackPanel>

@@ -11,7 +11,7 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\VibeWindows
 DefaultGroupName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
-OutputDir=installer-output
+OutputDir=..\installer-output
 OutputBaseFilename=VibeWindows-Setup-{#MyAppVersion}-x64
 Compression=lzma2
 SolidCompression=yes
@@ -31,7 +31,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Создать ярлык на рабочем столе"; GroupDescription: "Дополнительные параметры:"; Flags: checkedonce
 
 [Files]
-Source: "publish\VibeWindows.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\publish\VibeWindows.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\VibeWindows"; Filename: "{app}\{#MyAppExeName}"

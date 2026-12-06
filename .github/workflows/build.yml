@@ -23,9 +23,24 @@ jobs:
           dotnet-version: 8.0.x
       - name: Publish portable app
         run: dotnet publish VibeWindows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
-      - name: Upload app
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { throw "Inno Setup compiler not found: $iscc" }
+          & $iscc "installer\VibeWindows.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload portable app
         uses: actions/upload-artifact@v4
         with:
-          name: VibeWindows-win-x64
-          path: publish/
+          name: VibeWindows-portable-win-x64
+          path: publish/VibeWindows.exe
+          if-no-files-found: error
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: VibeWindows-installer-win-x64
+          path: installer-output/*.exe
           if-no-files-found: error

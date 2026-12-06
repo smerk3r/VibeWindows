@@ -13,28 +13,34 @@ A lightweight Dynamic Island-inspired desktop companion for Windows 10 and 11.
 - Saves settings under `%LOCALAPPDATA%\\VibeWindows\\settings.json`.
 - No ads, telemetry, analytics, network calls, or embedded browser.
 
+## Windows installer
+
+GitHub Actions builds a Windows setup program named `VibeWindows-Setup-0.1.0-x64.exe`.
+
+The installer:
+- Lets Windows install the app in `C:\\Program Files\\VibeWindows` (you can change the folder in the wizard).
+- Adds VibeWindows to the Start menu.
+- Offers a desktop shortcut (selected by default).
+- Registers VibeWindows in Windows Installed Apps / Programs and Features.
+- Includes a normal Windows uninstaller.
+- Preserves your personal settings in `%LOCALAPPDATA%\\VibeWindows` when uninstalling.
+
+Download it from **GitHub → Actions → latest successful run → Artifacts → VibeWindows-installer-win-x64**. The portable EXE is also uploaded separately.
+
 ## Performance-first design
 
 VibeWindows is intentionally a small native WPF application. It does not embed a browser, continuously animate, poll CPU/GPU sensors, capture the screen, or make network requests. The clock refreshes every 15 seconds and fullscreen detection runs every 2 seconds at background dispatcher priority. When a fullscreen app is detected, the island hides itself.
 
 No overlay can guarantee zero impact or appear over every exclusive-fullscreen game. For the smoothest gameplay, VibeWindows hides while another app occupies the full monitor. Actual resource use depends on Windows, drivers, display scaling, and the machine.
 
-## Build
+## Build manually
 
-Requirements: Windows 10/11 and the .NET 8 SDK.
-
-```powershell
-dotnet restore
-dotnet run -c Release
-```
-
-Create a self-contained single-file build:
+Requirements: Windows 10/11, .NET 8 SDK and Inno Setup 6.
 
 ```powershell
 dotnet publish VibeWindows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+& "${env:ProgramFiles(x86)}\\Inno Setup 6\\ISCC.exe" "installer\\VibeWindows.iss"
 ```
-
-GitHub Actions builds the portable app on every push. Download it from **Actions → latest workflow run → Artifacts**.
 
 ## Controls
 

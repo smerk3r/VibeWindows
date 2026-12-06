@@ -12,8 +12,8 @@ namespace VibeWindows;
 
 public partial class MainWindow : Window
 {
-    private readonly DispatcherTimer _clockTimer = new() { Interval = TimeSpan.FromSeconds(15), Priority = DispatcherPriority.Background };
-    private readonly DispatcherTimer _gameTimer = new() { Interval = TimeSpan.FromSeconds(2), Priority = DispatcherPriority.Background };
+    private readonly DispatcherTimer _clockTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(15) };
+    private readonly DispatcherTimer _gameTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromSeconds(2) };
     private readonly WinForms.NotifyIcon _trayIcon;
     private readonly string _settingsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VibeWindows", "settings.json");
     private AppSettings _settings = new();

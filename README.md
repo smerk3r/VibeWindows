@@ -15,17 +15,17 @@ A lightweight Dynamic Island-inspired desktop companion for Windows 10 and 11.
 
 ## Windows installer
 
-GitHub Actions builds a Windows setup program named `VibeWindows-Setup-0.1.0-x64.exe`.
+GitHub Actions publishes exactly one downloadable file: `VibeWindows-Setup-0.1.0-x64.exe`.
 
 The installer:
-- Lets Windows install the app in `C:\\Program Files\\VibeWindows` (you can change the folder in the wizard).
+- Lets you choose the installation folder (default: `C:\\Program Files\\VibeWindows`).
 - Adds VibeWindows to the Start menu.
 - Offers a desktop shortcut (selected by default).
-- Registers VibeWindows in Windows Installed Apps / Programs and Features.
-- Includes a normal Windows uninstaller.
-- Preserves your personal settings in `%LOCALAPPDATA%\\VibeWindows` when uninstalling.
+- Registers VibeWindows in **Settings → Apps → Installed apps** and **Control Panel → Programs and Features**.
+- Provides a standard **Uninstall** entry in Windows.
+- Preserves personal settings in `%LOCALAPPDATA%\\VibeWindows` when uninstalling.
 
-Download it from **GitHub → Actions → latest successful run → Artifacts → VibeWindows-installer-win-x64**. The portable EXE is also uploaded separately.
+Download the single installer from **GitHub → Actions → latest successful run → Artifacts → VibeWindows-Setup**. There is no separate portable download.
 
 ## Performance-first design
 
